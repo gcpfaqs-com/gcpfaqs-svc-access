@@ -13,10 +13,10 @@ permissions:
   contents: read
 
 jobs:
-  appsec:
+  appsec-and-testing:
     name: Appsec
-    uses: ./.github/workflows/reusable-appsec.yaml
-    
+    uses: ./.github/workflows/reusable-appsec-and-testing.yaml
+
   build-and-push:
     name: Build and push image to GHCR
     needs:
