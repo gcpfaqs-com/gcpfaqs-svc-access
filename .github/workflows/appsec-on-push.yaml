@@ -14,4 +14,4 @@ permissions:
 jobs:
   appsec-and-testing:
     name: Appsec and Testing
-    uses: ./.github/workflows/reusable-appsec.yaml
+    uses: ./.github/workflows/reusable-appsec-and-testing.yaml
