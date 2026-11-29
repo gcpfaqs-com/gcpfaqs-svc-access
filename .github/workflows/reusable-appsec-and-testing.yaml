@@ -58,6 +58,21 @@ jobs:
   go-tests:
     name: Go unit and package tests
     runs-on: ubuntu-latest
+    services:
+      postgres: 
+        image: postgres:19.0-alpine3.24
+        env:
+          POSTGRES_USER: admin
+          POSTGRES_PASSWORD: admin
+          POSTGRES_DB: testdatabase
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U admin -d testdatabase"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -68,5 +83,17 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Wait for PostgreSQL
+        run: |
+          for i in $(seq 1 30); do
+            if docker exec "$(docker ps --filter "ancestor=postgres:19.0-alpine3.24" -q | head -n 1)" pg_isready -h localhost -p 5432 -U admin -d testdatabase; then
+              break
+            fi
+            echo "Waiting for Postgres... ($i/30)"
+            sleep 1
+          done
+
       - name: Run Go tests
+        env:
+          POSTGRES_TEST_DSN: "host=127.0.0.1 port=5432 user=admin password=admin dbname=testdatabase sslmode=disable"
         run: go test -v -race ./...
