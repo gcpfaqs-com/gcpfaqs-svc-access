@@ -16,7 +16,7 @@ jobs:
   appsec-and-testing:
     name: Appsec
     uses: ./.github/workflows/reusable-appsec-and-testing.yaml
-    with:
+    secrets:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
       
   build-and-push:
