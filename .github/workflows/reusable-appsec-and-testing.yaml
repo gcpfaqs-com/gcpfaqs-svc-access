@@ -1,6 +1,11 @@
 name: Security scans
 
-on: workflow_call
+on: 
+  workflow_call:
+    secrets:
+      SNYK_TOKEN: 
+        required: true
+        description: snyk token to perform scans 
 
 permissions:
   contents: read
