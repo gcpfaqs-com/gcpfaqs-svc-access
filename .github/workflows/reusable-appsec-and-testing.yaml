@@ -8,7 +8,7 @@ permissions:
 jobs:
   gitleaks:
     name: Gitleaks (full Git history)
-    runs-on: ubuntu-latest
+    runs-on: prometheus-runner
     steps:
       - name: Checkout full history
         uses: actions/checkout@v4
@@ -20,7 +20,7 @@ jobs:
 
   go-security:
     name: Snyk SCA and gosec SAST
-    runs-on: ubuntu-latest
+    runs-on: prometheus-runner
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
 
   go-tests:
     name: Go unit and package tests
-    runs-on: ubuntu-latest
+    runs-on: prometheus-runner
     steps:
       - name: Checkout
         uses: actions/checkout@v4
