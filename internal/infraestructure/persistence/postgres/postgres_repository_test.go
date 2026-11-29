@@ -2,10 +2,12 @@ package postgres
 
 import (
 	"errors"
+	"log"
 	"os"
 	"testing"
 
 	"gcpaccesss-svc-accesss/internal/domain/models"
+
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
@@ -13,7 +15,7 @@ import (
 func TestPostgresAccessRepositoryCRUD(t *testing.T) {
 	dsn := os.Getenv("POSTGRES_TEST_DSN")
 	if dsn == "" {
-		t.Skip("set POSTGRES_TEST_DSN to run the PostgreSQL integration test")
+		log.Fatal("set POSTGRES_TEST_DSN to run the PostgreSQL integration test")
 	}
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
