@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"gcpaccesss-svc-accesss/internal/infraestructure/persistence/postgres"
-	"gcpaccesss-svc-accesss/internal/infraestructure/rest"
-	"gcpaccesss-svc-accesss/internal/infraestructure/secure"
+	"gcpaccesss-svc-accesss/internal/infrastructure/persistence/postgres"
+	"gcpaccesss-svc-accesss/internal/infrastructure/rest"
+	"gcpaccesss-svc-accesss/internal/infrastructure/secure"
 
 	secretmanager "cloud.google.com/go/secretmanager/apiv1"
 	secretmanagerpb "cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
